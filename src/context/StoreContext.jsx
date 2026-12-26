@@ -1,10 +1,15 @@
 'use client';
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const StoreContext = createContext(null);
 
 export function StoreProvider({ children }) {
+  const [mounted, setMounted] = useState(false);
   const [wishlist, setWishlist] = useState([]);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   const [bagItems, setBagItems] = useState([]);
   const [bagOpen, setBagOpen] = useState(false);
   const [appointmentOpen, setAppointmentOpen] = useState(false);
@@ -62,7 +67,7 @@ export function StoreProvider({ children }) {
         showNotice,
       }}
     >
-      {children}
+      {mounted ? children : null}
     </StoreContext.Provider>
   );
 }
